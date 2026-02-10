@@ -2,7 +2,11 @@
 import React from 'react';
 import { Headset, RefreshCw, MessageCircleHeart, Star } from 'lucide-react';
 
-const CustomerService: React.FC = () => {
+interface CustomerServiceProps {
+  onConsultClick?: () => void;
+}
+
+const CustomerService: React.FC<CustomerServiceProps> = ({ onConsultClick }) => {
   return (
     <div className="space-y-8">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -14,7 +18,10 @@ const CustomerService: React.FC = () => {
           <p className="text-slate-500 leading-relaxed mb-6">
             我们不只是客服，更是您的私人海洋食材顾问。提供食材搭配建议、烹饪方法指导以及定期回访服务。
           </p>
-          <button className="px-8 py-3 bg-slate-900 text-white rounded-2xl font-bold hover:bg-blue-600 transition shadow-lg">
+          <button 
+            onClick={onConsultClick}
+            className="px-8 py-3 bg-slate-900 text-white rounded-2xl font-bold hover:bg-blue-600 transition shadow-lg"
+          >
             立即咨询管家
           </button>
         </div>

@@ -2,6 +2,10 @@
 import React from 'react';
 import { PixelFish, PixelCrab, PixelShrimp } from '../components/PixelArt';
 
+interface ProductCatalogProps {
+  onDetailClick?: (product: any) => void;
+}
+
 const products = [
   { id: 1, name: '新西兰蓝鳍金枪鱼', cat: '深海鱼类', price: '￥899/kg', icon: <PixelFish size={64} color="#1d4ed8" /> },
   { id: 2, name: '澳洲红岩龙虾', cat: '虾蟹类', price: '￥1280/只', icon: <PixelCrab size={64} color="#b91c1c" /> },
@@ -11,7 +15,7 @@ const products = [
   { id: 6, name: '帝王蟹脚', cat: '虾蟹类', price: '￥599/kg', icon: <PixelCrab size={64} color="#ef4444" /> },
 ];
 
-const ProductCatalog: React.FC = () => {
+const ProductCatalog: React.FC<ProductCatalogProps> = ({ onDetailClick }) => {
   return (
     <div className="space-y-8">
       <div className="flex gap-4 mb-6">
@@ -33,7 +37,10 @@ const ProductCatalog: React.FC = () => {
               <h4 className="text-xl font-black text-slate-800 mt-1">{p.name}</h4>
               <div className="mt-4 flex justify-between items-center">
                 <span className="text-2xl font-bold text-slate-900">{p.price}</span>
-                <button className="px-4 py-2 bg-slate-900 text-white text-sm rounded-xl hover:bg-blue-600 transition">
+                <button 
+                  onClick={() => onDetailClick?.(p)}
+                  className="px-4 py-2 bg-slate-900 text-white text-sm rounded-xl hover:bg-blue-600 transition shadow-md"
+                >
                   详情
                 </button>
               </div>

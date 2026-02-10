@@ -48,3 +48,21 @@ export const PixelAnchor: React.FC<PixelProps> = ({ size = 48, className = "", c
     <rect x="4" y="12" width="8" height="2" fill={color} />
   </svg>
 );
+
+export const PixelBubble: React.FC<PixelProps> = ({ size = 16, className = "", color = "#cbd5e1" }) => (
+  <svg width={size} height={size} viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <rect x="2" y="1" width="4" height="6" fill={color} opacity="0.4" />
+    <rect x="1" y="2" width="6" height="4" fill={color} opacity="0.4" />
+    <rect x="3" y="2" width="1" height="1" fill="white" />
+  </svg>
+);
+
+export const PixelChest: React.FC<PixelProps> = ({ size = 48, className = "", color = "#a16207" }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <rect x="2" y="4" width="12" height="8" fill={color} />
+    <rect x="2" y="8" width="12" height="1" fill="#713f12" />
+    <rect x="7" y="7" width="2" height="2" fill="#fbbf24" />
+    <rect x="1" y="5" width="1" height="6" fill="#451a03" />
+    <rect x="14" y="5" width="1" height="6" fill="#451a03" />
+  </svg>
+);
